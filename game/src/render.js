@@ -51,10 +51,18 @@ function drawFloor(ctx, px, py, t, cx, cy, lit) {
   ctx.fillStyle = lit ? (even ? '#4a3f3a' : '#423832') : '#1b1a26';
   ctx.fillRect(px, py, t, t);
   if (lit) {
-    ctx.fillStyle = 'rgba(255,220,160,0.06)';
     var v = hash2(cx * 3, cy * 7);
+    ctx.strokeStyle = 'rgba(24,18,14,0.35)';
+    ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.arc(px + t * (0.25 + v * 0.5), py + t * (0.3 + v * 0.4), 3, 0, 6.29);
+    ctx.moveTo(px + 3, py + t * 0.5);
+    ctx.lineTo(px + t - 3, py + t * 0.5);
+    ctx.moveTo(px + t * (0.3 + v * 0.4), py + 3);
+    ctx.lineTo(px + t * (0.3 + v * 0.4), py + t * 0.5);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(255,220,160,0.10)';
+    ctx.beginPath();
+    ctx.arc(px + t * (0.25 + v * 0.5), py + t * (0.68 + v * 0.18), 2.6, 0, 6.29);
     ctx.fill();
   }
 }
